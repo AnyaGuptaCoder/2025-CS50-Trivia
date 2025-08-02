@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <link href="styles.css" rel="stylesheet">
+        <title>Trivia!</title>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Trivia!</h1>
+        </div>
+
+        <div class="container">
+            <div class="section">
+                <h2>Part 1: Multiple Choice </h2>
+                <hr>
+                <h3>Which of the following is not a fruit?</h3>
+                <p id="checkmc"></p>
+                <button id="no">Tomato</button>
+                <button id="no">Cucumber</button>
+                <button id="no">Apple</button>
+                <button id="yup">Potato</button>
+                <!-- TODO: Add multiple choice question here -->
+            </div>
+            <script>
+                let correct = document.querySelector('#yup');
+                let incorrect = document.querySelectorAll('#no');
+                let check = document.querySelector('#checkmc');
+
+                        correct.onclick = function() {
+                            correct.style.backgroundColor = 'green';
+                            check.innerText = "Correct!";
+                        };
+
+                        for (let i = 0; i < incorrect.length; i++) {
+                            incorrect[i].onclick = function() {
+                                incorrect[i].style.backgroundColor = 'red';
+                                check.innerText = "Incorrect!";
+                            };
+                        }
+            </script>
+
+            <div class="section">
+                <h2>Part 2: Free Response</h2>
+                <hr>
+                <h3>How many bones are in the human hand?</h3>
+                <input type="text"></input>
+                <button onclick="checkFreeResponse(event)">Check Answer</button>
+                <p class="feedback"></p>
+            </div>
+            <script>
+                function checkFreeResponse(event) {
+
+                // Get the element which triggered the event
+                let button = event.target;
+
+                // Get the input element corresponding to the button
+                let input = button.parentElement.querySelector('input');
+
+                // Check for correct answer
+                if (input.value === '27') {
+                    input.style.backgroundColor = 'Green';
+                    input.parentElement.querySelector('.feedback').innerHTML = 'Correct!';
+                }
+                else {
+                    input.style.backgroundColor = 'Red';
+                    input.parentElement.querySelector('.feedback').innerHTML = 'Incorrect';
+                }
+            }
+            </script>
+        </div>
+    </body>
+</html>
